@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Kilo Goal">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script type="module" src="fb.js"></script>
+<script type="module" src="fb.js?v=5"></script>
 <script>{let k=null;try{k=localStorage.getItem('kg:skin')}catch(e){}if(!k){const t=document.documentElement.dataset.theme;k=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)?'midnight':'clean'}document.documentElement.dataset.skin=k}</script>
 <style>
 /* VOICE: calm, clean food-tracker app (Cal AI-style), English
@@ -185,7 +185,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
   <div style="text-align:center;margin-top:18px"><button class="lnk" data-act="alocal" style="color:var(--mut)">Use without an account (this phone only, no AI)</button></div>
 </div></div>
 <div id="toast" role="status"></div>
-<script src="foods.js"></script>
+<script src="foods.js?v=5"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
