@@ -18,7 +18,7 @@ try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider('6LeunDkuAA
 const auth=getAuth(app);
 let db;try{db=initializeFirestore(app,{localCache:persistentLocalCache()})}catch(e){db=initializeFirestore(app,{})}
 const ai=getAI(app,{backend:new GoogleAIBackend()});
-const MODELS=['gemini-flash-latest','gemini-3.5-flash','gemini-2.5-flash'];
+const MODELS=['gemini-3.6-flash','gemini-3.5-flash','gemini-3.5-flash-lite'];
 const b64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b)});
 const ref=k=>doc(db,'users',auth.currentUser.uid,'kg',k);
 const nice=e=>{const c=e&&e.code||'';return({
@@ -43,7 +43,7 @@ window.KGFB={
   gen:async(prompt,blob)=>{
     const parts=[prompt];if(blob)parts.push({inlineData:{data:await b64(blob),mimeType:blob.type||'image/jpeg'}});
     let last;for(const model of MODELS){try{const m=getGenerativeModel(ai,{model,generationConfig:{temperature:0.2,responseMimeType:'application/json'}});const r=await m.generateContent(parts);return r.response.text()}
-      catch(e){last=e;if(/not found|404|is not supported|unsupported model/i.test(String(e&&e.message)))continue;break}}
+      catch(e){last=e;if(/429|quota|exhausted/i.test(String(e&&e.message)))break;continue}}
     const msg=String(last&&last.message||'');
     throw new Error(/429|quota|exhausted/i.test(msg)?'Free AI limit reached for now — try again later or use Search foods.':/app.?check|attestation/i.test(msg)?'AI security check failed — reload the page and try again.':'AI error: '+msg.slice(0,140));
   }
