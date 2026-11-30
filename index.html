@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Kilo Goal">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="module" src="fb.js"></script>
 <script>{let k=null;try{k=localStorage.getItem('kg:skin')}catch(e){}if(!k){const t=document.documentElement.dataset.theme;k=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)?'midnight':'clean'}document.documentElement.dataset.skin=k}</script>
 <style>
 /* VOICE: calm, clean food-tracker app (Cal AI-style), English
@@ -130,6 +131,15 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .sbtn{border:0;background:var(--acc);color:var(--accInk);font:700 14px Inter;border-radius:999px;padding:0 16px;height:40px;cursor:pointer;flex:none}
 .res{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--card);border:0;color:var(--ink);padding:12px 14px;border-radius:14px;margin-top:6px;font:500 15px Inter;cursor:pointer;min-height:52px}.res small{display:block;color:var(--mut);font-size:12px}.res b{white-space:nowrap}
 .chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--ink)}.chk input{width:22px;min-height:22px;accent-color:var(--acc)}
+.auth{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;display:none}.auth.on{display:block}
+.auth .in{max-width:420px;margin:auto;padding:clamp(28px,8vh,72px) 20px 40px}
+.auth .mark{width:64px;height:64px;border-radius:18px;background:var(--acc);display:grid;place-items:center;margin-bottom:18px}.auth .mark svg{width:36px;height:36px;stroke:var(--accInk)}
+.auth h1{font-size:32px;line-height:1.1;letter-spacing:-.8px;margin:0 0 8px}.auth .sub{color:var(--mut);margin:0 0 22px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;font:600 16px Inter;min-height:52px;cursor:pointer}
+.gbtn svg{width:20px;height:20px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:18px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.lnk{background:none;border:0;color:var(--ink);text-decoration:underline;font:500 14px Inter;cursor:pointer;padding:8px 0;min-height:40px}
+.aerr{color:var(--red);font-size:14px;min-height:20px;margin:8px 2px 0}
 .parts{font-size:14px}.parts div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
 #toast.on{opacity:1}
@@ -159,6 +169,21 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="in"><div class="grab"></div><div id="sb"></div></div></div>
 <input type="file" id="file" accept="image/*" capture="environment" hidden>
+<div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="ah"><div class="in">
+  <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 3c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4.2 2.6-5.6.3 1.6 1.1 2.7 2.4 3.1C10.6 9 11 6 12 3z"/></svg></div>
+  <h1 id="ah">Hit your kilo goal.</h1>
+  <p class="sub">Scan your food, track your deficit, and see when you'll reach your goal weight. Free.</p>
+  <button class="gbtn" data-act="ag"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>Continue with Google</button>
+  <div class="or">or use email</div>
+  <form id="aform" novalidate>
+    <label for="ae">Email</label><input id="ae" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com">
+    <div style="margin-top:10px"><label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+    <p class="aerr" id="aerr" role="alert"></p>
+    <button class="btn" type="submit" id="asub" style="margin-top:6px">Sign in</button>
+  </form>
+  <div class="row" style="margin-top:6px"><button class="lnk" data-act="amode" id="amode">New here? Create account</button><button class="lnk" data-act="areset">Forgot password?</button></div>
+  <div style="text-align:center;margin-top:18px"><button class="lnk" data-act="alocal" style="color:var(--mut)">Use without an account (this phone only, no AI)</button></div>
+</div></div>
 <div id="toast" role="status"></div>
 <script src="foods.js"></script>
 <script>
@@ -184,7 +209,7 @@ const IC={flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'};
 
-let DB=null,UID=null,P=null,W={list:[]},F={list:[]},S={days:[]},days={},sel=dkey(),tab='home',got28=false;
+let FBU=null,DB=null,UID=null,P=null,W={list:[]},F={list:[]},S={days:[]},days={},sel=dkey(),tab='home',got28=false;
 let pend=[],pImg=null,pNote='',mult=1,file=null,mode='scan',favNew=false;
 const today=()=>dkey();
 const day=k=>days[k]||(days[k]={items:[],burn:[],water:0});
@@ -194,9 +219,9 @@ const lastN=n=>Array.from({length:n},(_,i)=>{const d=new Date();d.setDate(d.getD
 const last7=()=>lastN(7);
 
 /* storage: private per-person db, else this browser */
-async function sget(k){if(DB){const s=await DB.doc('data/users/'+UID+'/'+k).get();return s.exists?s.data():null}
+async function sget(k){if(FBU)return await window.KGFB.get(k);if(DB){const s=await DB.doc('data/users/'+UID+'/'+k).get();return s.exists?s.data():null}
   try{const v=localStorage.getItem('kg:'+k);return v?JSON.parse(v):null}catch(e){return null}}
-async function sset(k,v){if(DB){await DB.doc('data/users/'+UID+'/'+k).set(v);return}
+async function sset(k,v){if(FBU){await window.KGFB.set(k,v);return}if(DB){await DB.doc('data/users/'+UID+'/'+k).set(v);return}
   const val=JSON.stringify(v);try{localStorage.setItem('kg:'+k,val)}catch(e){
     try{const ks=Object.keys(localStorage).filter(x=>/^kg:d-/.test(x)).sort();let n=0;for(const x of ks){const d=JSON.parse(localStorage.getItem(x)||'{}');if((d.items||[]).some(i=>i.img)){d.items.forEach(i=>delete i.img);localStorage.setItem(x,JSON.stringify(d));if(++n>=30)break}}
       localStorage.setItem('kg:'+k,val);toast('Freed space by removing old meal photos.')}catch(e2){toast('Phone storage is full — export a backup and clear old data.')}}}
@@ -333,13 +358,14 @@ function renderSettings(){
     <button class="btn" data-act="ssave">Save goal</button>
     <p class="ph">Mifflin-St Jeor BMR × activity = maintenance. 1 kg of fat ≈ 7,700 kcal. Use Smart target adjust (Progress tab) after 2–3 weeks to correct it with your real data.</p></div>
   <div class="h">Theme</div><div class="card">${skinGrid()}</div>
-  <div class="h">AI scan (free)</div>
-  <div class="card"><label for="gk">Gemini API key</label><input id="gk" type="password" autocomplete="off" placeholder="Paste your key" value="${esc(lsGet('kg:gkey'))}">
+  <div class="h">Account</div>
+  ${FBU?`<div class="card"><div class="row"><div><b>${esc(window.KGFB.user()?.email||'Signed in')}</b><div class="ph">Synced to the cloud · AI scan included</div></div><button class="sbtn" data-act="aout">Sign out</button></div></div>`:`<div class="card"><p class="ph" style="margin-top:0">Sign in to sync your data across phones and use free AI food scan.</p><button class="btn" data-act="ashow">Sign in or create account</button>
+  <details style="margin-top:14px"><summary class="ph" style="cursor:pointer">Advanced: use your own Gemini key instead</summary><div style="margin-top:10px">  <label for="gk">Gemini API key</label><input id="gk" type="password" autocomplete="off" placeholder="Paste your key" value="${esc(lsGet('kg:gkey'))}">
     <div style="margin-top:10px"><label for="gm">Model</label><input id="gm" value="${esc(lsGet('kg:gmodel')||'gemini-flash-latest')}"></div>
     <button class="btn" data-act="gksave">Save AI settings</button>
-    <p class="ph">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--ink)">aistudio.google.com/apikey</a> (no credit card). The key stays on this device only. Free tier has daily limits, and Google may use free-tier requests to improve its products.</p></div>
+    <p class="ph">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--ink)">aistudio.google.com/apikey</a> (no credit card). The key stays on this device only. Free tier has daily limits, and Google may use free-tier requests to improve its products.</p></div></details></div>`}
   <div class="h">Backup</div>
-  <div class="card"><p class="ph" style="margin-top:0">Your data is saved on this device only. Export a backup now and then, and import it on a new phone.</p>
+  <div class="card"><p class="ph" style="margin-top:0">${FBU?'Your data is synced to your account. You can still export a copy.':'Your data is saved on this phone only. Export a backup now and then, and import it on a new phone.'}</p>
     <button class="btn ghost" data-act="export">Export backup</button><label class="btn ghost" for="imp" style="display:block;text-align:center">Import backup</label><input type="file" id="imp" accept="application/json,.json" hidden></div>
   <p class="ph" style="text-align:center">Install: open the browser menu → “Add to Home Screen”.</p>`;
   $('#sx').value=p.sex;$('#ac').value=String(p.act);$('#df').value=String(p.def);
@@ -415,7 +441,10 @@ const PHOTO='The attached photo shows a meal. List each distinct food item. If t
 const LABEL='The attached photo shows a packaged food: a Nutrition Facts label, a barcode, and/or the front of the pack. If a nutrition label is readable, copy its per-serving values exactly and scale them to the amount the user ate (default 1 serving). If only a barcode or the pack is visible, identify the product (brand and variant) and use its typical label values, and say in the note that values are from the typical label, not read from the photo. Return one item named with brand and product.';
 const TEXT='List each distinct food item the user describes. Use their grams or counts exactly; otherwise assume a typical Filipino serving.';
 async function askAI(task,input,images){
-  const r={text:await gem(RULES+'\n\n'+task+'\n\n'+input,images&&images[0])};
+  const pr=RULES+'\n\n'+task+'\n\n'+input,bl=images&&images[0];
+  let r;if(FBU&&window.KGFB)r={text:await window.KGFB.gen(pr,bl)};
+  else if(lsGet('kg:gkey'))r={text:await gem(pr,bl)};
+  else throw new Error('Sign in (Settings → Account) to use AI scan. Search foods and Manual entry work without it.');
   const m=String(r.text||'').match(/\{[\s\S]*\}/);if(!m)throw new Error('Couldn\'t read the AI response — try again.');
   const j=JSON.parse(m[0]);return{items:(Array.isArray(j.items)?j.items:[]).slice(0,15).map(item),note:String(j.note||'').slice(0,240)}}
 const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},lsSet=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
@@ -436,6 +465,13 @@ async function busy(btn,label,fn){btn.disabled=true;btn.innerHTML='<span class="
 
 /* events */
 $('#scrim').onclick=closeSheet;
+let amode=false;
+function showAuth(){if(!window.KGFB){toast('Sign-in is loading — check your internet and try again.');return}$('#auth').classList.add('on')}
+async function aBusy(btn,label,fn){if(!window.KGFB){toast('Sign-in is loading — check your internet.');return}const t=btn.innerHTML;btn.disabled=true;btn.textContent=label;$('#aerr').textContent='';
+  try{await fn()}catch(e){$('#aerr').textContent=window.KGFB.nice(e)}finally{btn.disabled=false;btn.innerHTML=t}}
+$('#aform').addEventListener('submit',e=>{e.preventDefault();const em=$('#ae').value.trim(),pw=$('#ap').value;if(!em||!pw){$('#aerr').textContent='Enter your email and password.';return}
+  aBusy($('#asub'),amode?'Creating account…':'Signing in…',()=>amode?window.KGFB.signUp(em,pw):window.KGFB.signIn(em,pw))});
+window.addEventListener('kg-auth',()=>location.reload());
 document.addEventListener('change',async e=>{if(e.target.id!=='imp'||!e.target.files[0])return;
   try{const o=JSON.parse(await e.target.files[0].text());if(o.app!=='kilo-goal'||!o.data)throw 0;Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith('kg:')&&typeof v==='string'&&k!=='kg:gkey')localStorage.setItem(k,v)});toast('Backup restored');setTimeout(()=>location.reload(),700)}
   catch(err){toast('That file is not a Kilo Goal backup.')}});
@@ -497,6 +533,12 @@ document.addEventListener('click',async e=>{
     W.list=W.list.filter(x=>x.d!==d).concat({d,w:r1(w)}).sort((x,y)=>x.d<y.d?-1:1);save('weights',W);toast('Saved '+r1(w)+' kg');renderProgress();return}
   if(a==='adjapply'){const r=+ds.r;if(!(r>=.75&&r<=1.25))return;P={...P,adj:Math.round(r*1000)/1000};save('profile',P);toast('New target: '+fmt(calc(P).target)+' kcal/day');renderProgress();return}
   if(a==='adjreset'){const{adj,...rest}=P;P=rest;save('profile',P);toast('Back to formula target');renderProgress();return}
+  if(a==='ag'){aBusy(b,'Opening Google…',()=>window.KGFB.google());return}
+  if(a==='amode'){amode=!amode;$('#asub').textContent=amode?'Create account':'Sign in';b.textContent=amode?'Have an account? Sign in':'New here? Create account';$('#ap').autocomplete=amode?'new-password':'current-password';$('#aerr').textContent='';return}
+  if(a==='areset'){const em=$('#ae').value.trim();if(!em){$('#aerr').textContent='Type your email above first.';return}aBusy(b,'Sending…',async()=>{await window.KGFB.reset(em);$('#aerr').textContent='Password reset email sent to '+em+'.'});return}
+  if(a==='alocal'){try{localStorage.setItem('kg:local','1')}catch(e){}$('#auth').classList.remove('on');return}
+  if(a==='ashow'){showAuth();return}
+  if(a==='aout'){try{localStorage.removeItem('kg:local')}catch(e){}await window.KGFB.out();location.reload();return}
   if(a==='gksave'){lsSet('kg:gkey',$('#gk').value.trim());lsSet('kg:gmodel',$('#gm').value.trim()==='gemini-flash-latest'?'':$('#gm').value.trim());toast('AI settings saved');return}
   if(a==='export'){const o={app:'kilo-goal',v:1,at:new Date().toISOString(),data:{}};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('kg:')&&k!=='kg:gkey')o.data[k]=localStorage.getItem(k)}}catch(e){}
     const url=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'})),l=document.createElement('a');l.href=url;l.download='kilo-goal-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Backup downloaded');return}
@@ -507,8 +549,15 @@ document.addEventListener('click',async e=>{
     toast('Saved — your target is '+fmt(calc(P).target)+' kcal/day');setTab('home');return}
 });
 
+async function waitFB(ms){const t0=Date.now();while(!window.KGFB&&Date.now()-t0<ms)await new Promise(r=>setTimeout(r,100));if(!window.KGFB)return null;
+  return await Promise.race([window.KGFB.ready,new Promise(r=>setTimeout(()=>r(null),ms))])}
 async function boot(){
   renderHome();
+  const fu=await waitFB(8000);
+  if(fu){FBU=fu.uid;
+    try{const cloud=await window.KGFB.get('profile');if(!cloud){const ks=Object.keys(localStorage).filter(k=>/^kg:(profile|weights|favs|streak|d-\d{4}-\d\d-\d\d)$/.test(k));
+      for(const k of ks){try{await window.KGFB.set(k.slice(3),JSON.parse(localStorage.getItem(k)))}catch(e){}}if(ks.length)toast('Moved your data from this phone to your account.')}}catch(e){}}
+  else{let local=false;try{local=localStorage.getItem('kg:local')==='1'}catch(e){}if(!local)showAuth()}
   let db=null,user=null;
   try{if(window.claude&&claude.use)[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
   try{UID=user?await user.id():null}catch(e){UID=null}
