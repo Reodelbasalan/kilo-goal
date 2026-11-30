@@ -320,13 +320,7 @@ function skinGrid(){const cur=document.documentElement.dataset.skin;return '<div
 function renderSettings(){
   const p=P||{sex:'m',age:28,h:170,w0:80,goal:70,act:1.375,def:500};
   $('#v-settings').innerHTML=`
-  <div class="h" style="margin-top:0">Theme</div><div class="card">${skinGrid()}</div>
-  <div class="h">AI scan (free)</div>
-  <div class="card"><label for="gk">Gemini API key</label><input id="gk" type="password" autocomplete="off" placeholder="Paste your key" value="${esc(lsGet('kg:gkey'))}">
-    <div style="margin-top:10px"><label for="gm">Model</label><input id="gm" value="${esc(lsGet('kg:gmodel')||'gemini-flash-latest')}"></div>
-    <button class="btn" data-act="gksave">Save AI settings</button>
-    <p class="ph">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--ink)">aistudio.google.com/apikey</a> (no credit card). The key stays on this device only. Free tier has daily limits, and Google may use free-tier requests to improve its products.</p></div>
-  <div class="h">Your goal</div>
+  <div class="h" style="margin-top:0">Your goal</div><p class="ph" style="margin:-4px 4px 10px">Set this first — it calculates your daily calorie target.</p>
   <div class="card">
     <div class="g"><div><label for="sx">Sex</label><select id="sx"><option value="m">Male</option><option value="f">Female</option></select></div>
       <div><label for="ag">Age</label><input id="ag" type="number" inputmode="numeric" value="${r0(p.age)}"></div>
@@ -338,6 +332,12 @@ function renderSettings(){
     <div class="stats" id="sprev" style="margin-top:14px"></div><p class="warn" id="swarn"></p>
     <button class="btn" data-act="ssave">Save goal</button>
     <p class="ph">Mifflin-St Jeor BMR × activity = maintenance. 1 kg of fat ≈ 7,700 kcal. Use Smart target adjust (Progress tab) after 2–3 weeks to correct it with your real data.</p></div>
+  <div class="h">Theme</div><div class="card">${skinGrid()}</div>
+  <div class="h">AI scan (free)</div>
+  <div class="card"><label for="gk">Gemini API key</label><input id="gk" type="password" autocomplete="off" placeholder="Paste your key" value="${esc(lsGet('kg:gkey'))}">
+    <div style="margin-top:10px"><label for="gm">Model</label><input id="gm" value="${esc(lsGet('kg:gmodel')||'gemini-flash-latest')}"></div>
+    <button class="btn" data-act="gksave">Save AI settings</button>
+    <p class="ph">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--ink)">aistudio.google.com/apikey</a> (no credit card). The key stays on this device only. Free tier has daily limits, and Google may use free-tier requests to improve its products.</p></div>
   <div class="h">Backup</div>
   <div class="card"><p class="ph" style="margin-top:0">Your data is saved on this device only. Export a backup now and then, and import it on a new phone.</p>
     <button class="btn ghost" data-act="export">Export backup</button><label class="btn ghost" for="imp" style="display:block;text-align:center">Import backup</label><input type="file" id="imp" accept="application/json,.json" hidden></div>
