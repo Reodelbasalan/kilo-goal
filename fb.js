@@ -25,7 +25,7 @@ const nice=e=>{const c=e&&e.code||'';return({
   'auth/invalid-credential':'Wrong email or password.','auth/wrong-password':'Wrong email or password.','auth/user-not-found':'No account with that email — tap Create account.',
   'auth/email-already-in-use':'That email already has an account — sign in instead.','auth/weak-password':'Password needs at least 6 characters.',
   'auth/invalid-email':'That email address looks wrong.','auth/too-many-requests':'Too many tries — wait a few minutes.','auth/network-request-failed':'No internet connection.',
-  'auth/popup-closed-by-user':'Google sign-in was closed.','auth/unauthorized-domain':'This site is not authorized for sign-in yet.'
+  'auth/popup-closed-by-user':'Google sign-in was closed.','auth/popup-blocked':'Popup was blocked — allow popups or use email.','auth/web-storage-unsupported':'This browser blocks sign-in storage — open in Chrome or Safari, or use email.','auth/internal-error':'Sign-in failed in this browser — try email, or open in Chrome/Safari.','auth/unauthorized-domain':'This site is not authorized for sign-in yet.'
 })[c]||(e&&e.message)||'Something went wrong.'};
 let first=true,resolveFirst;const ready=new Promise(r=>resolveFirst=r);
 getRedirectResult(auth).catch(()=>{});
